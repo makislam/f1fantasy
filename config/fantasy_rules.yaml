@@ -1,0 +1,48 @@
+# F1 Fantasy (official, fantasy.formula1.com) scoring rules.
+#
+# A driver's race-weekend total is the sum of:
+#   1. qualifying_points[qual_pos]
+#   2. q_not_classified_penalty if they failed to set a Q1/Q2/Q3 time
+#   3. race_points[finish_pos]
+#   4. fastest_lap_bonus IF awarded AND finish_pos <= 10
+#   5. positions_gained_per_place * (grid_pos - finish_pos)   [signed]
+#   6. beat_teammate_quali if qual_pos < teammate qual_pos
+#   7. beat_teammate_race if finish_pos < teammate finish_pos AND both classified
+#   8. dnf_penalty if DNF
+#   9. dsq_penalty if disqualified
+#  10. driver_of_the_day_bonus if awarded (not modelled - probability set to 0)
+#
+# A constructor's total = sum of both drivers' totals + small structural bonuses.
+# (We omit the small constructor-specific bonuses since they're noise-level.)
+#
+# Edit any value here to match a custom league's rules.
+
+budget_total: 110.0     # USD millions (2026 format)
+n_drivers: 5
+n_constructors: 2       # 2026 changed from 1 to 2 constructors
+
+# index 0 unused; pos i -> points[i]. Anything beyond list = 0.
+qualifying_points: [0, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+race_points:       [0, 25, 18, 15, 12, 10, 8, 6, 4, 2, 1]
+
+q_not_classified_penalty:
+  q1_out: 0        # qualifying out in Q1 (positions 16-20)   - no penalty in 2024+
+  q2_out: 0
+  q3_out: 0
+
+fastest_lap_bonus: 5            # only if finish <= top10
+beat_teammate_quali_bonus: 2
+beat_teammate_race_bonus: 3
+
+# +1 for each position gained from grid to finish, -1 for each lost.
+# 0 if DNF (handled by dnf_penalty separately).
+positions_gained_per_place: 1
+
+dnf_penalty: -20
+dsq_penalty: -20
+driver_of_the_day_bonus: 10     # not modelled
+
+# Fastest lap goes to a top-3 team driver ~85% of the time; we sample it
+# proportional to win_prob within the subset of drivers finishing in the
+# top 10. Tune if you want to weight it differently.
+fastest_lap_probability_topN: 5

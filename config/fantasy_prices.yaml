@@ -1,0 +1,57 @@
+# F1 Fantasy prices for the Monaco GP 2026 weekend.
+#
+# Driver keys MUST match the 3-letter codes in FastF1 results
+# (e.g. ANT, VER, NOR). Constructor keys MUST match the FastF1 TeamName
+# (e.g. "Red Bull Racing", "Mercedes", "Racing Bulls", "Audi", "Cadillac").
+#
+# Values in USD millions. The 2026 format is 5 drivers + 2 constructors
+# with a $110M budget cap.
+#
+# Confirmation status (May 23 2026, post-Canada FP1):
+#   [confirmed]  pulled from intothechicane.com, the-race.com, formula1.com
+#   [estimate]   inferred from preseason prices + recent form; please verify
+#                against fantasy.formula1.com before committing your team
+
+source: "intothechicane.com Canadian GP primer + Crash.net + formula1.com (May 2026)"
+budget_check: 110.0   # for cross-check in tests
+
+drivers:
+  # Premium tier (confirmed)
+  VER: 27.7   # Max Verstappen      Red Bull Racing      [confirmed]
+  RUS: 27.4   # George Russell      Mercedes             [confirmed]
+  NOR: 27.2   # Lando Norris        McLaren              [confirmed]
+  PIA: 25.5   # Oscar Piastri       McLaren              [confirmed]
+  ANT: 24.4   # Kimi Antonelli      Mercedes             [confirmed]
+  LEC: 22.8   # Charles Leclerc     Ferrari              [confirmed]
+  HAD: 12.7   # Isack Hadjar        Red Bull Racing      [confirmed]
+  OCO:  9.7   # Esteban Ocon        Haas F1 Team         [confirmed]
+  COL:  8.2   # Franco Colapinto    Alpine               [confirmed]
+  PER:  7.6   # Sergio Perez        Cadillac             [confirmed]
+  BOR:  5.2   # Gabriel Bortoleto   Audi                 [confirmed]
+
+  # Estimated (verify on fantasy.formula1.com):
+  HAM: 19.5   # Lewis Hamilton      Ferrari              [estimate]
+  ALO: 14.0   # Fernando Alonso     Aston Martin         [estimate]
+  SAI: 13.0   # Carlos Sainz        Williams             [estimate]
+  ALB: 11.0   # Alex Albon          Williams             [estimate]
+  GAS: 11.0   # Pierre Gasly        Alpine               [estimate]
+  STR:  9.0   # Lance Stroll        Aston Martin         [estimate]
+  LAW:  9.0   # Liam Lawson         Racing Bulls         [estimate]
+  HUL:  9.0   # Nico Hulkenberg     Audi                 [estimate]
+  BEA:  8.0   # Oliver Bearman      Haas F1 Team         [estimate]
+  BOT:  6.5   # Valtteri Bottas     Cadillac             [estimate]
+  LIN:  6.0   # Arvid Lindblad      Racing Bulls         [estimate]
+
+constructors:
+  Mercedes:           30.5   # [confirmed]
+  Ferrari:            24.5   # [confirmed]
+  Audi:                5.0   # [confirmed]
+  Cadillac:            5.6   # [confirmed]
+  # Estimated:
+  McLaren:            27.5   # [estimate] - was 28.9 preseason, dropped slightly
+  "Red Bull Racing":  22.0   # [estimate] - VER carrying, no big upgrade
+  Williams:            9.0   # [estimate]
+  "Aston Martin":      7.5   # [estimate]
+  "Racing Bulls":      7.0   # [estimate]
+  Alpine:              6.5   # [estimate]
+  "Haas F1 Team":      7.0   # [estimate]

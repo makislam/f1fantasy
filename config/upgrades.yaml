@@ -1,0 +1,74 @@
+# Upgrade-package announcements / news, used by src/upgrades.py to bias
+# the per-team prediction score before Monte Carlo. See header in src/upgrades.py
+# for full schema docs.
+
+upgrades:
+
+  # ---------------------------------------------------------------------------
+  # Mercedes - first major 2026 upgrade brought to Canada (round 5, May 24),
+  # carried forward into Monaco. Eight new parts: front wing, front-wing
+  # endplate, front + rear corner assemblies, floorboard, floor corner, floor
+  # body. Multiple sources confirm Antonelli led Canada FP1 with the upgrade
+  # already on the car; development direction is now built around his feedback.
+  # ---------------------------------------------------------------------------
+  - team: "Mercedes"
+    effective_from: "2026-05-24"
+    effective_until: null
+    components: ["front wing", "front wing endplate", "front corner", "rear corner", "floor body", "floor corner", "floorboard"]
+    pace_delta_seconds: -0.25
+    confidence: "high"
+    circuit_specific: null
+    source: "the-race.com, racingnews365, Crash.net (Mercedes' first big 2026 upgrade), Canada FP1 confirms"
+    notes: "Confirmed on-track at Canada FP1 (Antonelli P1). Carried into Monaco."
+
+  # ---------------------------------------------------------------------------
+  # McLaren - second stage of first major 2026 update completed at Canada:
+  # all-new floor, revised sidepod inlet, re-profiled engine cover, new front
+  # wing. Stated goal: "increase in aerodynamic load and efficiency across all
+  # conditions". Monaco gains are typically smaller for aero packages because
+  # the track is low-speed and downforce-saturated, so we mark Monaco impact
+  # as medium rather than high.
+  # ---------------------------------------------------------------------------
+  - team: "McLaren"
+    effective_from: "2026-05-24"
+    effective_until: null
+    components: ["new floor", "sidepod inlet", "engine cover", "front wing"]
+    pace_delta_seconds: -0.12
+    confidence: "medium"
+    circuit_specific: null
+    source: "motorsport.com, formula1.com, RacingNews365"
+    notes: "Floor + front wing package. Aero gains typically smaller at Monaco than at high-speed tracks."
+
+  # ---------------------------------------------------------------------------
+  # Red Bull - modest Canada/Monaco-targeted package. Front wing elements,
+  # front brake duct geometry, cooling louvres. Press framing: "new
+  # configurations more suitable for Canada and Monaco". Cooling-focused so
+  # not a pure pace boost, but the wing/duct elements should help.
+  # ---------------------------------------------------------------------------
+  - team: "Red Bull Racing"
+    effective_from: "2026-05-24"
+    effective_until: null
+    components: ["front wing", "front brake duct", "cooling louvres"]
+    pace_delta_seconds: -0.07
+    confidence: "medium"
+    circuit_specific: ["monaco", "montreal", "miami_gardens"]
+    source: "motorsport.com (Red Bull big upgrade package), formula1.com"
+    notes: "Modest aero + cooling. Setup-focused for tight low-speed tracks."
+
+  # ---------------------------------------------------------------------------
+  # Ferrari - explicitly brought NO new parts to Canada, optimizing the Miami
+  # package instead. Next visible upgrade is planned for Spain (round 7). PU
+  # upgrade rumored for Austria (round 8) - 30 hp deficit vs Mercedes/RBR PU
+  # is already in our race-result data. Treat as a slight NEGATIVE for Monaco
+  # vs rivals, since competitors all upgraded around them. Use a small
+  # positive pace_delta_seconds to encode the relative loss.
+  # ---------------------------------------------------------------------------
+  - team: "Ferrari"
+    effective_from: "2026-05-24"
+    effective_until: "2026-06-08"
+    components: []
+    pace_delta_seconds: 0.05
+    confidence: "low"
+    circuit_specific: null
+    source: "scuderiafans.com (Ferrari targeting Canada and Monaco; no Canada parts), GPFans"
+    notes: "Status quo car while rivals upgrade - small relative pace loss for one weekend."

@@ -1,0 +1,122 @@
+# F1 circuit metadata used by the dynamic predictor.
+#
+# qualifying_importance: weight applied to Saturday qualifying position when
+#   forming the per-driver starting prior. Monaco is uniquely high because
+#   overtaking on track is near-impossible; Spa/Monza are low because of long
+#   straights and DRS-driven passes.
+#
+# overtake_difficulty: 0.0 (trivial to pass) .. 1.0 (near-impossible). Used by
+#   the Monte Carlo simulator to dampen score noise: higher difficulty means
+#   the starting grid order is "stickier".
+#
+# sc_probability / vsc_probability: per-race base rate of at least one
+#   safety-car or VSC. Drives the Monte Carlo grid-shuffle event.
+#
+# tyre_deg: track tyre-degradation index, 0..1. Affects how strongly recent
+#   pace form feeds the prior versus raw qualifying.
+#
+# resurfacing_year / drs_change_year: most recent year the track surface or
+#   DRS zones were materially changed. Pre-change races for that track are
+#   down-weighted (handled in data_processor.regulatory_decay_weights).
+
+circuits:
+  monaco:
+    display_name: "Monaco Grand Prix"
+    qualifying_importance: 0.85   # extreme - track position is everything
+    overtake_difficulty: 0.97
+    sc_probability: 0.58          # tight barriers, frequent SC
+    vsc_probability: 0.42
+    tyre_deg: 0.20                # low - smooth, slow corners
+    pit_loss_seconds: 21.0
+    resurfacing_year: 2024
+    drs_change_year: 2018
+    wet_chaos_multiplier: 1.85    # rain explodes the order here
+
+  monza:
+    display_name: "Italian Grand Prix"
+    qualifying_importance: 0.45
+    overtake_difficulty: 0.30
+    sc_probability: 0.22
+    vsc_probability: 0.30
+    tyre_deg: 0.55
+    pit_loss_seconds: 23.5
+    resurfacing_year: 2021
+    drs_change_year: 2019
+    wet_chaos_multiplier: 1.30
+
+  silverstone:
+    display_name: "British Grand Prix"
+    qualifying_importance: 0.55
+    overtake_difficulty: 0.45
+    sc_probability: 0.25
+    vsc_probability: 0.28
+    tyre_deg: 0.78
+    pit_loss_seconds: 22.0
+    resurfacing_year: 2023
+    drs_change_year: 2020
+    wet_chaos_multiplier: 1.55
+
+  spa:
+    display_name: "Belgian Grand Prix"
+    qualifying_importance: 0.40
+    overtake_difficulty: 0.25
+    sc_probability: 0.28
+    vsc_probability: 0.32
+    tyre_deg: 0.62
+    pit_loss_seconds: 20.5
+    resurfacing_year: 2022
+    drs_change_year: 2018
+    wet_chaos_multiplier: 1.70
+
+  suzuka:
+    display_name: "Japanese Grand Prix"
+    qualifying_importance: 0.65
+    overtake_difficulty: 0.62
+    sc_probability: 0.18
+    vsc_probability: 0.22
+    tyre_deg: 0.70
+    pit_loss_seconds: 22.5
+    resurfacing_year: 2018
+    drs_change_year: 2019
+    wet_chaos_multiplier: 1.45
+
+  bahrain:
+    display_name: "Bahrain Grand Prix"
+    qualifying_importance: 0.50
+    overtake_difficulty: 0.35
+    sc_probability: 0.20
+    vsc_probability: 0.25
+    tyre_deg: 0.85                # highest deg on the calendar
+    pit_loss_seconds: 22.8
+    resurfacing_year: 2020
+    drs_change_year: 2020
+    wet_chaos_multiplier: 1.40
+
+# Years in which major sporting/technical regulation resets occurred.
+# Data from prior to a reset is exponentially down-weighted when training
+# for races on or after the reset year. See data_processor.regulatory_decay_weights.
+regulation_resets:
+  - year: 2014   # V6 turbo-hybrid era begins
+    severity: 0.90
+    note: "Power unit reset: V8 -> V6 hybrid"
+  - year: 2017   # wider cars, new aero
+    severity: 0.55
+    note: "Wider aero / tyre regulations"
+  - year: 2022   # ground-effect era
+    severity: 0.95
+    note: "Ground-effect aerodynamics reset"
+  - year: 2026   # planned PU regulations
+    severity: 0.85
+    note: "New 50/50 hybrid PU + active aero"
+
+# Default coefficients applied when a circuit is missing from the table above.
+defaults:
+  qualifying_importance: 0.50
+  overtake_difficulty: 0.50
+  sc_probability: 0.25
+  vsc_probability: 0.28
+  tyre_deg: 0.60
+  pit_loss_seconds: 22.0
+  wet_chaos_multiplier: 1.40
+  resurfacing_year: 2015
+  drs_change_year: 2015
